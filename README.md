@@ -22,14 +22,50 @@
 | Space | 機関砲 |
 | R | 最初から再スタート |
 
-## Windows Sandboxで遊ぶ
+## openMSXで起動する（Windows）
 
-Windows Sandboxを有効にしたPCで使います。標準のopenMSXだけでは動作しません。エミュレーター、システムROM、SDKは別途用意してください。
+**ビルド不要です。** 同梱のゲームROMを使います。動作確認した構成は、R800搭載のPanasonic FS-A1GTにV9968とGeo3D v2を組み合わせた改造版openMSXです。標準版にゲームROMを読み込むだけでは動きません。
 
-1. このリポジトリを C:\CitadelRun に展開します。別の場所に置く場合は Play-Offline.wsb の HostFolder を input の絶対パスに変更します。
-2. Geo3D対応版のopenMSX本体と付属のshare一式を input/runtime に配置します。runtime/openmsx.exe と runtime/share/extensions/geo3d.xml が必要です。
-3. input/play-profile/share/machines に Panasonic_FS-A1GT_V9968.xml、同じshareのsystemromsに利用権のある fs-a1gt_firmware.rom と fs-a1gt_kanjifont.rom を配置します。
-4. Play-Offline.wsb をダブルクリックします。ゲストの通信とクリップボード共有は無効です。inputを読み取り専用で共有し、ゲスト内にコピーして起動します。自動テストや録画は実行しません。Sandboxを終了するとゲスト内の変更は消えます。
+### 1. 初回の準備
+
+GitHubの **Code → Download ZIP** で取得し、ZIPをすべて展開します。展開したフォルダーのうち、README.md と Play-Offline.wsb が並ぶ階層を以下では「ルート」と呼びます。
+
+エミュレーター、専用マシン設定、システムROMは別途必要です。手元の対応環境から次の場所へコピーしてください。システムROMにはご自身が利用できるものを使ってください。
+
+| ルートからの相対パス | 内容 |
+| --- | --- |
+| `input/runtime/openmsx.exe` | V9968・Geo3D v2対応版の実行ファイル |
+| `input/runtime/share/` | 同じ版に付属するshare一式。`extensions/geo3d.xml` を含む |
+| `input/play-profile/share/machines/Panasonic_FS-A1GT_V9968.xml` | 専用のマシン設定 |
+| `input/play-profile/share/systemroms/` | `fs-a1gt_firmware.rom` と `fs-a1gt_kanjifont.rom` |
+| `input/CitadelRun_ThreeOperations.rom` | 同梱のゲームROM（49,152バイト） |
+
+### 2. 起動方法を選ぶ
+
+**外部通信を遮断して遊ぶ場合**　Windows Sandboxを有効にし、ルートが `C:\CitadelRun` になるように配置して、**Play-Offline.wsb** をダブルクリックします。別の場所に展開した場合は、wsb内の `HostFolder` を実際の `input` フォルダーの絶対パスに変更してください。ゲストのネットワークとクリップボード共有は無効です。起動時に読み取り専用の共有フォルダーからゲームをコピーします。自動テストや録画は行いません。Sandboxを閉じるとゲスト内の変更は消えます。
+
+**Windowsで直接遊ぶ場合**　`input` 内の **Play-DogfightQ-Fixed.cmd** をダブルクリックします。この方法では通信を遮断しません。起動ファイルはROMと同じフォルダーに置いてください。
+
+コマンドで直接起動する場合は、ルートでコマンドプロンプト（cmd.exe）を開き、以下を実行します。
+
+~~~bat
+cd /d input
+set "OPENMSX_SYSTEM_DATA=%CD%\runtime\share"
+set "OPENMSX_HOME=%CD%\play-profile"
+set "OPENMSX_USER_DATA=%OPENMSX_HOME%\share"
+"runtime\openmsx.exe" -machine Panasonic_FS-A1GT_V9968 -ext geo3d -cart "%CD%\CitadelRun_ThreeOperations.rom"
+~~~
+
+### 3. 起動を確認する
+
+MSXの起動後、自動で迎撃戦が始まります。画面下に白い双発機、右上にレーダー、下部に **FIGHT** が表示されたら成功です。ゲーム画面をクリックしてから、左右の矢印キーで旋回、Q長押しで追尾、Spaceで射撃を試してください。Rで最初からやり直せます。
+
+| 症状 | 確認するところ |
+| --- | --- |
+| マシンや拡張が見つからない | マシン設定とgeo3d.xmlの配置を確認。shareが二重になっていないかも確認します。 |
+| システムROMが見つからない | systemroms内の2ファイルがマシン設定に対応しているか確認します。 |
+| 画面に「CitadelRun requires R800, V9968 and Geo3D v2.」と出る | 対応版の実行ファイル、指定マシン、`-ext geo3d` の3点を確認します。 |
+| Sandboxで起動しない | Windows Sandboxが有効か、HostFolderが展開後のinputを指しているか確認します。 |
 
 ## ソースとビルド
 
