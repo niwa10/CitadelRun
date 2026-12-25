@@ -1,0 +1,7 @@
+/input/runtime/
+/input/play-profile/
+/src/out/
+/src/emul/
+*.log
+*.rom
+!/input/CitadelRun_ThreeOperations.rom

@@ -1,0 +1,15 @@
+<Configuration>
+  <Networking>Disable</Networking>
+  <VGpu>Disable</VGpu>
+  <ClipboardRedirection>Disable</ClipboardRedirection>
+  <MappedFolders>
+    <MappedFolder>
+      <HostFolder>C:\CitadelRun\input</HostFolder>
+      <SandboxFolder>C:\Input</SandboxFolder>
+      <ReadOnly>true</ReadOnly>
+    </MappedFolder>
+  </MappedFolders>
+  <LogonCommand>
+    <Command>powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File C:\Input\Start-Game.ps1</Command>
+  </LogonCommand>
+</Configuration>
