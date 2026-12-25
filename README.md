@@ -30,7 +30,7 @@
 
 ### 1. 初回の準備
 
-GitHubの **Code → Download ZIP** で取得し、ZIPをすべて展開します。展開したフォルダーのうち、README.md と Play-Offline.wsb が並ぶ階層を以下では「ルート」と呼びます。
+[GitHub Releases の配布ページ](https://github.com/niwa10/CitadelRun/releases/latest) を開き、**Assets** から **CitadelRun-DogfightQ-** で始まるプレイ用ZIPをダウンロードして、すべて展開します。展開したフォルダーのうち、README.md と Play-Offline.wsb が並ぶ階層を以下では「ルート」と呼びます。
 
 エミュレーター、専用マシン設定、システムROMは別途必要です。手元の対応環境から次の場所へコピーしてください。システムROMにはご自身が利用できるものを使ってください。
 
